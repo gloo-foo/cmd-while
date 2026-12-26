@@ -1,4 +1,4 @@
-// Package alias provides an unprefixed name for the while command constructor.
+// Package alias provides unprefixed names for the while command.
 //
 //	import while "github.com/gloo-foo/cmd-while/alias"
 //	while.While(body)
@@ -10,7 +10,8 @@ import (
 	command "github.com/gloo-foo/cmd-while"
 )
 
-// While re-exports the constructor.
-func While(body func([]byte) ([]byte, error), options ...any) gloo.Command[[]byte, []byte] {
-	return command.While(body, options...)
-}
+// Body is the function that [While] runs for each line.
+type Body = command.Body
+
+// While runs body for each line; see the command package.
+func While(body Body) gloo.Command[[]byte, []byte] { return command.While(body) }

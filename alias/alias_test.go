@@ -16,8 +16,8 @@ import (
 // asserts that the supplied body runs over every input line in order.
 
 func TestAlias_WhileRunsBodyOverEveryLine(t *testing.T) {
-	cmd := while.While(func(line []byte) ([]byte, error) {
-		return bytes.ToUpper(line), nil
+	cmd := while.While(func(line []byte) ([][]byte, error) {
+		return [][]byte{bytes.ToUpper(line)}, nil
 	})
 	lines, err := testable.TestLines(cmd, "hello\nworld\n")
 	if err != nil {

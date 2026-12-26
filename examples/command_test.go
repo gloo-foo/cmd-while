@@ -13,8 +13,8 @@ import (
 func ExampleWhile() {
 	// echo "1\n2\n3" | while read line; do echo "Line: $line"; done
 	src := gloo.ByteReaderSource([]io.Reader{strings.NewReader("1\n2\n3\n")})
-	cmd := while.While(func(line []byte) ([]byte, error) {
-		return append([]byte("Line: "), line...), nil
+	cmd := while.While(func(line []byte) ([][]byte, error) {
+		return [][]byte{append([]byte("Line: "), line...)}, nil
 	})
 	if _, err := gloo.Run(src, gloo.ByteWriteTo(os.Stdout), cmd); err != nil {
 		panic(err)
